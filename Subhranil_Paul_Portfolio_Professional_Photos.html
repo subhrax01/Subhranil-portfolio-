@@ -92,9 +92,45 @@ footer{padding:35px 0 45px;color:var(--muted);font-size:11px}.footer-inner{displ
 @media(max-width:620px){.nav-inner{padding:10px 16px}.wrap{padding:0 18px}.hero{grid-template-columns:1fr;min-height:auto;padding-top:70px;padding-bottom:75px;gap:25px}.hero h1{font-size:clamp(3.4rem,17vw,5rem)}.hero-visual{min-height:310px;grid-row:1}.portrait-frame{width:235px}.float-card.one{right:4%}.float-card.two{left:3%}.section{padding:65px 0}.section-head{display:block}.section-head p{margin-top:12px}.project-grid,.two-col,.cert-list,.skills-layout{grid-template-columns:1fr}.project{min-height:205px}.contact{padding:38px 20px}.quiz-list{columns:1}.mobile-nav{display:flex;position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:20;background:var(--nav);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;padding:7px;gap:4px;max-width:calc(100vw - 20px)}.mobile-nav a{display:grid;place-items:center;min-width:43px;height:42px;border-radius:10px;color:var(--muted);font-size:9px}.mobile-nav a.active{background:var(--surface2);color:var(--accent)}footer{padding-bottom:95px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 .photo-section{padding-top:34px}.photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.photo-card{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 16px 40px rgba(0,0,0,.12)}.photo-image{height:360px;overflow:hidden;background:var(--surface-2)}.photo-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease}.photo-card:hover .photo-image img{transform:scale(1.045)}.photo-card figcaption{padding:17px;display:flex;flex-direction:column;gap:7px}.photo-index{font:10px/1.4 monospace;letter-spacing:.14em;color:var(--accent)}.photo-card figcaption strong{font-size:15px;color:var(--ink)}.photo-card figcaption span:last-child{font-size:12px;line-height:1.6;color:var(--muted)}@media(max-width:850px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-image{height:330px}}@media(max-width:560px){.photo-gallery{grid-template-columns:1fr}.photo-image{height:420px}.photo-section{padding-top:22px}}
+
+/* Cinematic interface upgrade */
+body{background-image:radial-gradient(ellipse at 50% 0%,#132b3c55,transparent 48%),radial-gradient(circle at 80% 70%,#253b6b22,transparent 35%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(#8bffda0b 1px,transparent 1px),linear-gradient(90deg,#8bffda0b 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+.navbar{transition:background .3s,border-color .3s}.nav-inner{min-height:66px}
+.hero{perspective:1000px}.hero-content{animation:heroRise .9s both}.hero-visual{animation:heroFloat 7s ease-in-out infinite}
+.portrait-frame{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.portrait-frame:hover{transform:rotate(0) translateY(-7px) scale(1.015)}
+.project,.repo-card,.panel,.skill-group,.cert,.photo-card{backdrop-filter:blur(12px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.btn,.icon-btn,.filter-btn,.project-action{transition:all .25s cubic-bezier(.2,.8,.2,1)}
+.section{scroll-margin-top:82px}
+@keyframes heroRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scan{0%{transform:translateY(-120%)}100%{transform:translateY(500%)}}
+@keyframes pulseGlow{0%,100%{opacity:.45}50%{opacity:1}}
+.loader-screen{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#070b14;color:#f3f6ff;transition:opacity .7s ease,visibility .7s ease;overflow:hidden}
+.loader-screen:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#17374a88,transparent 55%),linear-gradient(transparent 49.8%,#8bffda0c 50%,transparent 50.2%);background-size:auto,100% 8px;pointer-events:none}
+.loader-screen:after{content:"";position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(transparent,#8bffda0b,transparent);animation:scan 3s linear infinite}
+.loader-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-core{position:relative;z-index:1;width:min(390px,84vw);text-align:center}
+.loader-emblem{width:76px;height:76px;margin:0 auto 25px;border:1px solid #8bffda88;border-radius:22px;display:grid;place-items:center;color:#8bffda;font:700 25px "DM Mono",monospace;box-shadow:0 0 45px #8bffda22,inset 0 0 25px #8bffda12;position:relative}
+.loader-emblem:before{content:"";position:absolute;inset:-8px;border:1px solid #8bffda33;border-radius:27px;animation:spin 9s linear infinite}
+.loader-emblem:after{content:"";position:absolute;inset:-14px;border:1px dashed #8bffda44;border-radius:31px;animation:spin 18s linear infinite reverse}
+.loader-title{font:700 clamp(20px,5vw,27px) "Space Grotesk",sans-serif;letter-spacing:.14em}
+.loader-sub{font:10px "DM Mono",monospace;letter-spacing:.18em;color:#9aabc0;margin-top:9px}
+.loader-track{height:3px;background:#ffffff18;border-radius:9px;margin:30px 0 12px;overflow:hidden}
+.loader-fill{height:100%;width:0;background:linear-gradient(90deg,#8bffda,#8ba8ff);box-shadow:0 0 16px #8bffda;transition:width .15s linear}
+.loader-status{display:flex;justify-content:space-between;color:#91a2b8;font:9px "DM Mono",monospace;letter-spacing:.1em}
+.music-control{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #8bffda55;border-radius:13px;background:rgba(10,16,27,.86);backdrop-filter:blur(16px);color:#eaf7f4;box-shadow:0 10px 35px #0005;cursor:pointer;font:10px "DM Mono",monospace;letter-spacing:.08em}
+.music-control:hover{border-color:#8bffda;box-shadow:0 0 24px #8bffda22}
+.music-bars{display:flex;align-items:center;gap:3px;height:15px}.music-bars i{display:block;width:2px;height:5px;background:#8bffda;border-radius:3px}.music-control.playing .music-bars i{animation:musicWave .65s ease-in-out infinite alternate}.music-control.playing .music-bars i:nth-child(2){animation-delay:.2s}.music-control.playing .music-bars i:nth-child(3){animation-delay:.4s}
+@keyframes musicWave{to{height:14px}}
+@media(max-width:620px){.music-control{right:12px;bottom:82px;padding:9px 11px}.loader-core{width:82vw}}
+@media(prefers-reduced-motion:reduce){.hero-content,.hero-visual,.loader-screen:after,.loader-emblem:before,.loader-emblem:after{animation:none!important}.music-control.playing .music-bars i{animation:none!important}}
+
 </style>
 </head>
 <body>
+<div class="loader-screen" id="siteLoader" role="status" aria-label="Loading portfolio"><div class="loader-core"><div class="loader-emblem">SP</div><div class="loader-title">SUBHRANIL PAUL</div><div class="loader-sub">PERSONAL DIGITAL PORTFOLIO</div><div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div><div class="loader-status"><span id="loaderStatus">INITIALIZING INTERFACE</span><span id="loaderPercent">00%</span></div></div></div>
 <div class="progress" id="progress"></div>
 <nav class="navbar" aria-label="Main navigation"><div class="nav-inner">
 <a class="brand" href="#home"><span class="brand-mark">SP.</span><span>SUBHRANIL PAUL</span></a>
@@ -289,6 +325,7 @@ footer{padding:35px 0 45px;color:var(--muted);font-size:11px}.footer-inner{displ
 <footer><div class="footer-inner"><span>© 2026 Subhranil Paul · Designed with curiosity.</span><div class="footer-links"><a href="#home">Back to top ↑</a><a href="https://github.com/subhrax01" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/subhranil-paul-03349736a" target="_blank" rel="noopener">LinkedIn</a></div></div></footer>
 </main>
 <nav class="mobile-nav" aria-label="Quick navigation"><a href="#home">⌂<small>Home</small></a><a href="#work">▦<small>Work</small></a><a href="#experience">◷<small>XP</small></a><a href="#skills">◇<small>Skills</small></a><a href="#certificates">✧<small>Certs</small></a><a href="#contact">↗<small>Contact</small></a></nav>
+<button class="music-control" id="musicToggle" type="button" aria-label="Play cinematic background music" aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicLabel">PLAY AMBIENCE</span></button>
 
 <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
   <div class="preview-dialog">
@@ -301,6 +338,14 @@ footer{padding:35px 0 45px;color:var(--muted);font-size:11px}.footer-inner{displ
 </div>
 
 <script>
+
+/* Loading sequence */
+(()=>{const loader=document.getElementById('siteLoader'),fill=document.getElementById('loaderFill'),pct=document.getElementById('loaderPercent'),status=document.getElementById('loaderStatus');if(!loader)return;const stages=[[18,'INITIALIZING INTERFACE'],[42,'LOADING PROJECT MODULES'],[68,'CONNECTING EXPERIENCE'],[86,'RENDERING VISUAL SYSTEM'],[100,'WELCOME — ACCESS GRANTED']];let n=0;const tick=()=>{if(n>=stages.length)return;const [v,t]=stages[n++];fill.style.width=v+'%';pct.textContent=String(v).padStart(2,'0')+'%';status.textContent=t;if(n<stages.length)setTimeout(tick,390)};tick();const hide=()=>loader.classList.add('is-hidden');window.addEventListener('load',()=>setTimeout(hide,1850),{once:true});setTimeout(hide,4200)})();
+
+
+/* Original, browser-generated ambient soundtrack (not a copyrighted theme recording). */
+(()=>{const btn=document.getElementById('musicToggle'),label=document.getElementById('musicLabel');if(!btn)return;let ctx=null,master=null,timer=null,step=0,voices=[];const melody=[220,261.63,329.63,293.66,392,329.63,261.63,246.94],bass=[110,130.81,98,123.47];function note(freq,when,duration,volume,type='sine'){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.5);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.1);voices.push(osc)}function phrase(){if(!ctx||ctx.state!=='running')return;const now=ctx.currentTime;note(melody[step%melody.length],now,2.7,.035,'triangle');if(step%2===0)note(bass[(step/2)%bass.length],now,3.5,.055,'sine');step++}async function toggle(){if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){label.textContent='AUDIO UNAVAILABLE';return}ctx=new AC();master=ctx.createGain();master.gain.value=.0;master.connect(ctx.destination)}if(ctx.state==='suspended')await ctx.resume();const playing=btn.classList.contains('playing');if(playing){master.gain.setTargetAtTime(0,ctx.currentTime,.25);clearInterval(timer);timer=null;btn.classList.remove('playing');btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Play cinematic background music');label.textContent='PLAY AMBIENCE'}else{master.gain.setTargetAtTime(.42,ctx.currentTime,1);phrase();timer=setInterval(phrase,1450);btn.classList.add('playing');btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Pause cinematic background music');label.textContent='AMBIENCE ON'}}btn.addEventListener('click',toggle)})();
+
 const root=document.documentElement;
 const themeButton=document.getElementById('themeToggle');
 themeButton.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;localStorage.setItem('sp-theme',next)});
